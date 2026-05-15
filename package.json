@@ -1,0 +1,23 @@
+{
+  "name": "ai-story-assistant",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Production foundation for a Figma-first AI story assistant with NestJS, LangGraph, and image generation workflows.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @story-assistant/shared && npm run build -w @story-assistant/api && npm run build -w @story-assistant/web",
+    "test": "npm run test -w @story-assistant/shared && npm run test -w @story-assistant/api && npm run test -w @story-assistant/web",
+    "typecheck": "npm run build -w @story-assistant/shared && npm run typecheck -w @story-assistant/api && npm run typecheck -w @story-assistant/web"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.13"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

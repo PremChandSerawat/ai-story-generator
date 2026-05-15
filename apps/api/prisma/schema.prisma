@@ -1,0 +1,107 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id        String   @id
+  userId    String
+  title     String
+  state     Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  graphRuns         GraphRun[]
+  stateSnapshots    GraphStateSnapshot[]
+  assistantMessages AssistantMessage[]
+  imageRequests     ImageRequest[]
+  imageAssets       ImageAsset[]
+  exports           ExportRecord[]
+
+  @@map("projects")
+}
+
+model GraphRun {
+  id        String   @id
+  projectId String
+  target    String
+  status    String
+  progress  Int
+  error     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, createdAt])
+  @@map("graph_runs")
+}
+
+model GraphStateSnapshot {
+  id        String   @id
+  projectId String
+  state     Json
+  createdAt DateTime @default(now())
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, createdAt])
+  @@map("graph_state_snapshots")
+}
+
+model AssistantMessage {
+  id        String   @id
+  projectId String
+  role      String
+  text      String
+  createdAt DateTime @default(now())
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, createdAt])
+  @@map("assistant_messages")
+}
+
+model ImageRequest {
+  id        String   @id
+  projectId String
+  state     Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, createdAt])
+  @@map("image_requests")
+}
+
+model ImageAsset {
+  id        String   @id
+  projectId String
+  state     Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, createdAt])
+  @@map("image_assets")
+}
+
+model ExportRecord {
+  id        String   @id
+  projectId String
+  type      String
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, type])
+  @@map("exports")
+}
